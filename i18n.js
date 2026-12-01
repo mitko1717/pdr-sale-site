@@ -5,6 +5,7 @@ const T = {
     lead: "Website + Telegram Bot & Mini App + Telegram Channel + 4 social channels. One codebase, one user account across platforms. Organic audience, zero ad spend.",
     cta: "Contact the owner",
     deck: "Pitch deck (PDF)",
+    deck_href: "assets/pitch-deck-en.pdf",
     h_product: "The product",
     product: "A free trainer for the official Ukrainian driving-theory exam. Official question bank: 2,300+ questions (2,600+ with road signs), exam mode identical to the real test (20 questions, 20 minutes, max 2 mistakes), 88 tickets, topics, hardest-100, mistakes review, marathon, road signs and markings, and an explanation for every question with a link to the rule.",
     problem: "Problem: learners want a fast, mobile way to prepare inside the app they already use; most tools are ad-heavy websites. Audience: people in Ukraine preparing for the theory exam, and driving schools.",
@@ -33,7 +34,8 @@ const T = {
     title: "ПДР Тести — екосистема для підготовки до іспиту з ПДР",
     lead: "Сайт + Telegram-бот і Mini App + Telegram-канал + 4 соцмережі. Одна кодова база, один акаунт на всіх платформах. Органічна аудиторія, нуль витрат на рекламу.",
     cta: "Написати власнику",
-    deck: "Презентація (PDF, англ.)",
+    deck: "Презентація (PDF)",
+    deck_href: "assets/pitch-deck-uk.pdf",
     h_product: "Продукт",
     product: "Безкоштовний тренажер до теоретичного іспиту в ТСЦ МВС. Офіційна база: 2300+ питань (2600+ зі знаками), пробний іспит як у ТСЦ (20 питань, 20 хвилин, максимум 2 помилки), 88 білетів, теми, 100 найскладніших, робота над помилками, марафон, знаки й розмітка, пояснення до кожного питання з посиланням на пункт ПДР.",
     problem: "Проблема: людям потрібна швидка мобільна підготовка в застосунку, яким вони вже користуються; більшість сервісів — сайти з купою реклами. Аудиторія: усі, хто готується до іспиту в Україні, а також автошколи.",
@@ -76,6 +78,7 @@ function apply(lang) {
   document.getElementById("blocks").innerHTML = t.blocks
     .map(([h, items]) => `<div class="card"><h3>${esc(h)}</h3><ul>${list(items)}</ul></div>`).join("");
   document.getElementById("money").innerHTML = list(t.money);
+  document.getElementById("deck").href = t.deck_href;
   document.querySelectorAll(".lang button").forEach((b) => b.classList.toggle("on", b.dataset.set === lang));
   try { localStorage.setItem("lang", lang); } catch (e) { /* storage may be blocked */ }
 }
